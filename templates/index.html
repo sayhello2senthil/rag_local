@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Doc Chat</title>
+
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<h2>Ask the AI</h2>
+
+
+
+<input id="question" type="text" size="80">
+
+<select id="chat_collection"> <option value="">-- Select an option --</option></select>
+
+<button onclick="ask()">Ask</button>
+<div id="answer"></div>
+
+<p id="answer"></p>
+
+<hr>
+
+<h2>Upload File</h2>
+
+<input type="file" id="file">
+
+<input type="text" id="collection" name="collection" placeholder="collection name">
+
+<button onclick="upload()">Upload</button>
+
+<h3>Uploaded Files</h3>
+
+<ul>
+{% for f in files %}
+<li>{{f}}</li>
+{% endfor %}
+</ul>
+
+<h3>Collections</h3>
+
+<ul>
+{% for c in collections %}
+<li>{{c}}</li>
+{% endfor %}
+</ul>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
