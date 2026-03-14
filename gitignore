@@ -1,0 +1,35 @@
+# Virtual Environment
+venv/
+env/
+ENV/
+__pycache__/
+*.pyc
+
+# ChromaDB
+chroma_db/
+*.chroma/
+*.db
+*.sqlite3
+
+# Environment variables
+.env
+*.env
+
+# IDE files
+.vscode/
+.idea/
+
+uploads/
+*.pdf
+
+# Large files
+*.pdf
+*.PDF
+data/raw/*.pdf
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
