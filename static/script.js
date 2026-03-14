@@ -28,7 +28,16 @@ async function ask(){
     console.log(collection)
     const data = await res.json()
 
-    answerBox.innerText = data.answer
+    let output = data.answer + "\n\nSources:\n"
+
+    data.sources.forEach(s=>{
+        output += "- " + s + "\n"
+        console.log(output)
+    })
+
+    answerBox.innerText = output
+
+    //answerBox.innerText = data.answer
 
     // enable button again
     askButton.disabled = false
@@ -42,8 +51,7 @@ async function upload(){
     let collectionInput = document.getElementById("collection")
 
     let collection1 = collectionInput.value.trim()
-    console.log("Collection being sent:", collection1)
-    console.log("Console Successs")
+    
     if(!collection1){
         collection1 = "default"
     }

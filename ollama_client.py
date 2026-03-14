@@ -11,7 +11,9 @@ MODEL = deepseek
 def ask_llm(question, context):
 
     prompt = f"""
-Answer the question using the context below.
+You are answering questions using the provided context.
+
+If the answer is not in the context, say "I don't know".
 
 Context:
 {context}

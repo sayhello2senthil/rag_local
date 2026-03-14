@@ -25,6 +25,14 @@ def retrieve_context(collection_name, question, n_results=5):
     )
 
     documents = results["documents"][0]
-    print("The documents:",documents)
+    metadatas = results["metadatas"][0]
 
-    return documents
+    sources = []
+
+    for meta in metadatas:
+        if meta["source"] not in sources: 
+            sources.append(meta["source"])
+
+    print("The documents:",documents)
+    print("The Sources:",sources)
+    return documents, sources

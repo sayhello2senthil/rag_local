@@ -31,7 +31,7 @@ async def home(request: Request):
     )
 
 
-@app.post("/chat")
+@app.post("/chat", response_model=ChatResponse)
 async def chat(request: ChatRequest):
     
     question = request.question
@@ -41,16 +41,18 @@ async def chat(request: ChatRequest):
     print("Question:", question)
     print("Collection:", collection)
 
-    chunks = retrieve_context(collection, question)
-
+    #chunks = retrieve_context(collection, question)
+    documents, sources = retrieve_context(collection, question)
     # combine chunks into context
-    context = "\n\n".join(chunks)
+    context = "\n\n".join(documents)
 
     answer = ask_llm(question, context)
+  
 
-    return ChatResponse(answer=answer)
-
-
+    return {
+        "answer": answer,
+        "sources": sources
+    }
 
 @app.post("/upload")
 async def upload_file(
